@@ -7,9 +7,9 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 public class GameManager : MonoBehaviour
 {
-    public Button restartButton;
+    public GameObject titleScreen;
+    public GameObject playingScreen;
     public TextMeshProUGUI scoreText; //Khai báo biến tham chiếu đến G.O Text Mesh trong Scene View -> Điều chỉnh thuộc tính thông qua Scripts
-    public TextMeshProUGUI gameOverText;
     public List<GameObject> targets;
     private float spawnRate = 1.0f;
     private int score; //Biến lưu trữ điểm hiển thị thông qua Text Mesh pro
@@ -19,18 +19,9 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        isGameActive = true;
-        score = 0;
-        spawnCoroutine = StartCoroutine(SpawnTarget());
-        UpdateScore(0);
-    }
-
-
-    // Update is called once per frame
-    void Update()
-    {
 
     }
+
     public IEnumerator SpawnTarget()
     {
         while (true)
@@ -49,13 +40,21 @@ public class GameManager : MonoBehaviour
     }
     public void GameOver()
     {
-        gameOverText.gameObject.SetActive(true); //Lệnh bật G.O - GameOverText lên màn hình
-        restartButton.gameObject.SetActive(true);
         isGameActive = false;
+        playingScreen.SetActive(true);
         StopCoroutine(spawnCoroutine);
     }
     public void RestartGame()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+    public void StartGame(int difficulty)
+    {
+        spawnRate /= difficulty;
+        isGameActive = true;
+        score = 0;
+        spawnCoroutine = StartCoroutine(SpawnTarget());
+        UpdateScore(0);
+        titleScreen.gameObject.SetActive(false);
     }
 }
