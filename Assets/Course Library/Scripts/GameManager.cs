@@ -7,15 +7,19 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 public class GameManager : MonoBehaviour
 {
+    public TextMeshProUGUI countDownText;
     public GameObject titleScreen;
     public GameObject playingScreen;
     public TextMeshProUGUI scoreText; //Khai báo biến tham chiếu đến G.O Text Mesh trong Scene View -> Điều chỉnh thuộc tính thông qua Scripts
     public List<GameObject> targets;
+
     private float spawnRate = 1.0f;
     private int score; //Biến lưu trữ điểm hiển thị thông qua Text Mesh pro
     public bool isGameActive; //Biến kiểm tra game Over hay chưa để tắt các hoạt động khác 
 
     private Coroutine spawnCoroutine;
+    private float currCountDown;
+
 
     void Start()
     {
@@ -32,17 +36,22 @@ public class GameManager : MonoBehaviour
         }
 
     }
+    private IEnumerator StartCountDown(int countDownValue = 30)
+    {
+        currCountDown = countDownValue;
+        while (currCountDown > 0)
+        {
+            countDownText.text = "Time: " + currCountDown;
+            yield return new WaitForSeconds(1.0f);
+            currCountDown--;
+        }
+        isGameActive = false;
+    }
     //Hàm tính toán diểm hiển thị trên giao diện : 
     public void UpdateScore(int scoreToAdd)
     {
         score += scoreToAdd;
         scoreText.text = "Score: " + score;
-    }
-    public void GameOver()
-    {
-        isGameActive = false;
-        playingScreen.SetActive(true);
-        StopCoroutine(spawnCoroutine);
     }
     public void RestartGame()
     {
@@ -54,7 +63,14 @@ public class GameManager : MonoBehaviour
         isGameActive = true;
         score = 0;
         spawnCoroutine = StartCoroutine(SpawnTarget());
+        StartCoroutine(StartCountDown());
         UpdateScore(0);
         titleScreen.gameObject.SetActive(false);
+    }
+    public void GameOver()
+    {
+        isGameActive = false;
+        playingScreen.SetActive(true);
+        StopAllCoroutines();
     }
 }
