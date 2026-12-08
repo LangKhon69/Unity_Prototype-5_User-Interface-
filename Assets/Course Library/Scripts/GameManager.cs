@@ -9,7 +9,7 @@ public class GameManager : MonoBehaviour
 {
     public TextMeshProUGUI countDownText;
     public GameObject titleScreen;
-    public GameObject playingScreen;
+    public GameObject gameOverScreen;
     public TextMeshProUGUI scoreText; //Khai báo biến tham chiếu đến G.O Text Mesh trong Scene View -> Điều chỉnh thuộc tính thông qua Scripts
     public List<GameObject> targets;
 
@@ -28,24 +28,32 @@ public class GameManager : MonoBehaviour
 
     public IEnumerator SpawnTarget()
     {
-        while (true)
+        while (isGameActive)
         {
             yield return new WaitForSeconds(spawnRate);
             int index = Random.Range(0, targets.Count);
-            Instantiate(targets[index]);
+
+            if (isGameActive) 
+            { 
+                Instantiate(targets[index]); 
+            }
+            
         }
 
     }
-    private IEnumerator StartCountDown(int countDownValue = 30)
+    private IEnumerator StartCountDown(int countDownValue = 10)
     {
         currCountDown = countDownValue;
-        while (currCountDown > 0)
+        while (currCountDown >= 0)
         {
             countDownText.text = "Time: " + currCountDown;
-            yield return new WaitForSeconds(1.0f);
+            if(currCountDown != 0) 
+            {
+                yield return new WaitForSeconds(1.0f);                
+            }
             currCountDown--;
         }
-        isGameActive = false;
+        GameOver();
     }
     //Hàm tính toán diểm hiển thị trên giao diện : 
     public void UpdateScore(int scoreToAdd)
@@ -70,7 +78,7 @@ public class GameManager : MonoBehaviour
     public void GameOver()
     {
         isGameActive = false;
-        playingScreen.SetActive(true);
+        gameOverScreen.SetActive(true);
         StopAllCoroutines();
     }
 }

@@ -1749,7 +1749,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1171194284}
   m_Layer: 5
-  m_Name: Playing Screen
+  m_Name: GameOver Screen
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2051,7 +2051,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   countDownText: {fileID: 210189246}
   titleScreen: {fileID: 607045223}
-  playingScreen: {fileID: 1171194283}
+  gameOverScreen: {fileID: 1171194283}
   scoreText: {fileID: 511589876}
   targets:
   - {fileID: 6591920033838168404, guid: 26ee22abf7a06844399d70260f4a2d1a, type: 3}
